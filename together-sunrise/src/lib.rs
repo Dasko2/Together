@@ -1,6 +1,10 @@
 use sunrise_mod_api::prelude::*;
 
+struct TogetherMod;
+
 #[sunrise_mod]
-fn init() {
-    println!("Together mod initialized!");
+impl Hooks for TogetherMod {
+    fn init(&mut self) {
+        println!("Together mod initialized!");
+    }
 }
