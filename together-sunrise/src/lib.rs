@@ -1,10 +1,9 @@
-use sunrise_mod_api::prelude::*;
+use mod_api::{self, Hooks};
 
+#[derive(Default)]
 struct TogetherMod;
 
-#[sunrise_mod]
+#[mod_api::sunrise_mod]
 impl Hooks for TogetherMod {
-    fn init(&mut self) {
-        println!("Together mod initialized!");
-    }
+    // Les hooks vides ou init si existants dans Hooks
 }
