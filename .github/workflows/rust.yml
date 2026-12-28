@@ -1,0 +1,24 @@
+name: Build Sunrise Mod
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v3
+    - name: Install Rust
+      uses: dtolnay/rust-toolchain@stable
+    - name: Build
+      run: |
+        cd together-sunrise
+        cargo build --release
+    - name: Upload Artifact
+      uses: actions/upload-artifact@v3
+      with:
+        name: together-sunrise-bin
+        path: together-sunrise/target/release/*.so # ou .dll selon la cible
