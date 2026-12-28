@@ -25,20 +25,24 @@ jobs:
         name: together-java-mod
         path: together-java/build/libs/
 
-  build-rust:
+  build-sunrise:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
     - name: Install Rust
-      run: |
-        rustup toolchain install stable --profile minimal
-        rustup default stable
-    - name: Build Rust Mod (Sunrise)
+      uses: actions-rust-lang/setup-rust-toolchain@v1
+    - name: Install and Build with cargo-sunrise-mod
       run: |
         cd together-sunrise
-        cargo build --release --locked || cargo build --release
+        # Installation du tool sunrise-mod selon la doc officielle
+        RELEASE=sdk-814d486a73389a36d02a4e5b1e04e43edd13a439
+        cargo install --git https://github.com/sunrise-org/sunrise --tag $RELEASE cargo-sunrise-mod || cargo install cargo-sunrise-mod
+        
+        # Check et build officiel
+        cargo sunrise-mod check
+        cargo sunrise-mod build
     - name: Upload Sunrise Artifact
       uses: actions/upload-artifact@v4
       with:
         name: together-sunrise-mod
-        path: together-sunrise/target/release/
+        path: together-sunrise/target/sunrise-mod/

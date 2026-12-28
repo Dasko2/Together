@@ -1,9 +1,10 @@
 [mod]
+id = "together"
 name = "Together"
 version = "0.1.0"
 authors = ["Dasko", "Hermes"]
 description = "Play together with friends on Sunrise and Java."
 
 [native]
-sunrise = "814d486a"
-game = "1.20.1"
+game = "26.3"
+sunrise = "814d486a73389a36d02a4e5b1e04e43edd13a439"
