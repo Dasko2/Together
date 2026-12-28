@@ -18,7 +18,7 @@ lazy_static::lazy_static! {
 #[derive(Serialize, Deserialize, Debug)]
 struct EmoteData {
     uuid: String,
-    emote_id: string,
+    emote_id: String,
 }
 
 #[derive(Serialize, Deserialize, Debug)]
@@ -31,8 +31,8 @@ pub fn init_mod() {
     println!("Together Mod (Sunrise) loading...");
     
     let mut state = STATE.lock().unwrap();
-    state.my_uuid = "user-uuid-placeholder".to_string();
-    state.my_username = "Player".to_string();
+    state.my_uuid = "user-uuid-placeholder".to_String();
+    state.my_username = "Player".to_String();
 }
 
 pub fn trigger_emote(emote_id: &str) {
