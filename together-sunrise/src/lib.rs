@@ -1,7 +1,5 @@
 use sunrise_mod_api::prelude::*;
-use serde::{Deserialize, Serialize};
 
-#[derive(Default)]
 struct TogetherMod;
 
 #[sunrise_mod]
