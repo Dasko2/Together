@@ -9,7 +9,6 @@ pub struct SunriseMod;
 #[mod_api::sunrise_mod]
 impl Hooks for SunriseMod {
     fn register(&self, r: &mut dyn Registrar, _: &RegistrationContext) {
-        // Registrazione diretta senza key_binds()
         r.register_key_mapping(
             KeyRegistration::new("together:toggle_overlay", "key.keyboard.g")
                 .label("Together: Open Menu")
@@ -28,18 +27,19 @@ impl Hooks for SunriseMod {
             let width = rect[2] - rect[0];
             let height = rect[3] - rect[1];
             
-            // Costruttore Identifier(namespace, id)
-            let logo_id = Identifier("together", "logo_small");
+            // In Sunrise 26.3, Identifier si crea spesso da una stringa singola
+            let logo_id = Identifier("together:logo_small");
             
             let size = 16.0;
             let x = width - size - 10.0;
             let y = height - size - 10.0;
 
-            // Chiamata a 4 argomenti: id, rect, z, color
+            // Tentativo con firma alternativa per sprite() 
+            // Molte versioni di Sunrise usano: sprite(id, x, y, w, h, color)
             event.draw.sprite(
                 logo_id,
-                [x, y, x + size, y + size],
-                0.0, // Z-level (profondità)
+                x, y,
+                size, size,
                 0xFFFFFFFF
             );
         }
