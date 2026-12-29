@@ -1,20 +1,17 @@
-use mod_api::prelude::*;
+use mod_api::{Hooks, Registrar, ScreenContext, DrawContext, Key};
 
 struct TogetherMod;
 
 #[mod_api::sunrise_mod]
 impl Hooks for TogetherMod {
     fn init(&mut self) {
-        println!("[Together] Mod caricata con successo!");
+        println!("[Together] Mod Init!");
     }
 
     fn register(&self, r: &mut dyn Registrar) {
-        // Registrazione tasto G
         r.key_binds().register(Key::G, "Together Menu");
     }
 
-    // Per il logo HUD in basso a destra, usiamo il metodo di rendering standard
-    // verificando la disponibilità del tipo ScreenContext tramite il prelude.
     fn render_screen(&mut self, ctx: &mut DrawContext, screen: &dyn ScreenContext) {
         if screen.is_menu() || screen.is_inventory() {
             let size = 32.0;
