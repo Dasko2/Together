@@ -1,0 +1,14 @@
+nome x y larghezza altezza (posizioni del primo fotogramma)
+scena.png 0 0 427 240
+corda.png 94 186 240 13
+titolo.png 153 29 124 26
+emotes.png 100 196 50 20
+friends.png 160 198 52 20
+worlds.png 216 198 52 20
+cosmetics.png 274 196 52 20
+fire.png 198 72 32 75
+
+fire.png: 48 fotogrammi in colonna, ognuno 32x75, 80 ms l'uno
+sfondo: colore #14121f
+ordine: sfondo, scena, corda, titolo, cartelli, fire
+cartelli a riposo (x y): emotes 100 196, friends 159 198, worlds 216 198, cosmetics 275 196
