@@ -11,7 +11,7 @@ impl Hooks for SunriseMod {
     fn register(&self, r: &mut dyn Registrar, _: &RegistrationContext) {
         // Use translation key instead of hardcoded string
         r.register_key_mapping(
-            KeyRegistration::new("together:toggle_overlay", "key.keyboard.g")
+            KeyRegistration::new("toggle_overlay", "key.keyboard.g")
                 .label("key.together.menu")
         );
     }
