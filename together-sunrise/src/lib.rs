@@ -1,6 +1,6 @@
 use mod_api::{
     self, ClientHost, Hooks, Registrar, RegistrationContext, KeyRegistration, 
-    ScreenRenderPostEvent, Identifier
+    ScreenRenderPostEvent
 };
 
 #[derive(Default)]
@@ -27,21 +27,22 @@ impl Hooks for SunriseMod {
             let width = rect[2] - rect[0];
             let height = rect[3] - rect[1];
             
-            // In Sunrise 26.3, Identifier si crea spesso da una stringa singola
-            let logo_id = Identifier("together:logo_small");
-            
             let size = 16.0;
             let x = width - size - 10.0;
             let y = height - size - 10.0;
 
-            // Tentativo con firma alternativa per sprite() 
-            // Molte versioni di Sunrise usano: sprite(id, x, y, w, h, color)
-            event.draw.sprite(
-                logo_id,
-                x, y,
-                size, size,
-                0xFFFFFFFF
+            // Uso della firma esatta recuperata da brysmax
+            // sprite_whole(name: &str, dst: [f32; 4], tint: Option<u32>)
+            let ok = event.draw.sprite_whole(
+                "together:logo_small", 
+                [x, y, size, size], 
+                None
             );
+            
+            if !ok {
+                // Log debug se il logo non viene trovato
+                println!("[Together] Logo non trovato: together:logo_small");
+            }
         }
     }
 }
