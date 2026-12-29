@@ -1,6 +1,6 @@
 use mod_api::{
     self, ClientHost, Hooks, Registrar, RegistrationContext, KeyRegistration, 
-    ScreenRenderPostEvent, Identifier, KeyConflictContext
+    ScreenRenderPostEvent, Identifier
 };
 
 #[derive(Default)]
@@ -9,36 +9,37 @@ pub struct SunriseMod;
 #[mod_api::sunrise_mod]
 impl Hooks for SunriseMod {
     fn register(&self, r: &mut dyn Registrar, _: &RegistrationContext) {
-        // Corretto a 3 parametri
-        r.register_key_mapping(
+        r.key_binds().register(
             KeyRegistration::new("together:toggle_overlay", "key.keyboard.g")
                 .label("Together: Open Menu")
         );
     }
 
     fn screen_render_post(&self, _host: &dyn ClientHost, event: &mut ScreenRenderPostEvent<'_>) {
-        let screen_id = event.screen.id; // rimosso as_str()
+        let screen_id = event.screen.id;
         
         let is_target = screen_id.contains("inv") 
             || screen_id.contains("chest") 
             || screen_id == "pause";
 
         if is_target {
-            let width = event.draw.width();
-            let height = event.draw.height();
+            // Usiamo il rettangolo dello schermo per le dimensioni
+            let rect = event.screen.rect;
+            let width = rect[2] - rect[0];
+            let height = rect[3] - rect[1];
             
-            // Texture (uso del costruttore corretto se Identifier::new fallisce)
-            let logo_texture = "together:textures/gui/logo_small.png";
+            // L'ID dello sprite nell'atlas (senza estensione e percorso gui/sprites)
+            let logo_id = Identifier::new("together", "logo_small");
             
-            let logo_size = 16.0;
-            let x = width - logo_size - 10.0;
-            let y = height - logo_size - 10.0;
+            let size = 16.0;
+            let x = width - size - 10.0;
+            let y = height - size - 10.0;
 
-            // Uso draw_texture che è il metodo standard su DrawContext
-            event.draw.draw_texture(
-                logo_texture,
-                x, y,
-                logo_size, logo_size
+            // Tentativo con 'sprite'. Assumiamo firma: sprite(id, [x1, y1, x2, y2], color)
+            event.draw.sprite(
+                logo_id,
+                [x, y, x + size, y + size],
+                0xFFFFFFFF
             );
         }
     }
