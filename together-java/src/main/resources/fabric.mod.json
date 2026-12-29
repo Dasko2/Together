@@ -4,16 +4,22 @@
   "version": "0.1.0",
   "name": "Together",
   "description": "Play together with friends!",
-  "authors": ["Dasko", "Hermes"],
+  "authors": [
+    "Dasko",
+    "Hermes"
+  ],
   "contact": {},
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
-    "main": [ "com.dasko.together.TogetherMod" ]
+    "main": [
+      "com.dasko.together.TogetherMod"
+    ]
   },
   "depends": {
     "fabricloader": ">=0.14.0",
     "minecraft": "1.20.1",
     "java": ">=17"
-  }
+  },
+  "icon": "assets/together/icon.png"
 }
