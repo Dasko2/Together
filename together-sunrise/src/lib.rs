@@ -93,7 +93,7 @@ impl ScreenWidget for Menu {
         self.rect
     }
     fn render(
-        &mut self, _: &dyn ClientHost, draw: &mut dyn DrawContext, mouse: [f32; 2],
+        &mut self, host: &dyn ClientHost, draw: &mut dyn DrawContext, mouse: [f32; 2],
         _: bool, _: bool, _: f32,
     ) {
         if self.page.load(Relaxed) != 0 {
@@ -106,7 +106,6 @@ impl ScreenWidget for Menu {
         let (ox, oy, s) = self.place();
         let angle = self.angle;
         let fade = step(t, 0.0, 0.15);
-        let sunset = sky::is_sunset();
         let sunset = sky::is_sunset(host);
         sky::fill(draw, self.rect, fade, sunset);
         let result = draw.draw_gui(&mut |c| {
@@ -174,12 +173,12 @@ impl Hooks for SunriseMod {
     }
 
     fn screen_init_post(&self, host: &dyn ClientHost, event: &mut ScreenInitPostEvent<'_>) {
-        if host.mod_screen() != Some(ID) {
         if matches!(event.screen.id, "pause" | "paused") {
             let page = Arc::clone(&self.page);
             event.widgets.add_widget(Box::new(skin::Skin::new(event.screen.rect, page)));
             return;
         }
+        if host.mod_screen() != Some(ID) {
             return;
         }
         event.widgets.add_widget(Box::new(Menu {
@@ -216,6 +215,7 @@ impl Hooks for SunriseMod {
             event.draw.sprite_whole("together:logo_full", at, None);
         }
     }
+
     fn submit_custom_geometry(
         &self, host: &dyn ClientHost, event: &mut mod_api::SubmitCustomGeometryEvent<'_>,
     ) {
