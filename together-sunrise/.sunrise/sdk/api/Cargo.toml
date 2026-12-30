@@ -1,4 +1,0 @@
-# The mod API's source with its generated code, for one game build.
-[workspace]
-resolver = "2"
-members = ["crates/sunrise-core", "crates/sunrise-mod-api", "crates/sunrise-mod-api-macros", "crates/sunrise-mod-runtime", "crates/sunrise-mod-vocab", "builtin/geckolib", "builtin/jei"]

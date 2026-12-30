@@ -142,11 +142,12 @@ impl ScreenWidget for Menu {
     }
 
     fn mouse_clicked(
-        &mut self, _: &mut dyn ClientHost, mouse: [f32; 2], button: i32, _: u32, _: bool,
+        &mut self, host: &mut dyn ClientHost, mouse: [f32; 2], button: i32, _: u32, _: bool,
     ) -> bool {
         if button == 0 && self.page.load(Relaxed) == 0 {
             if let Some(i) = self.sign_at(mouse) {
                 self.page.store(i as u8 + 1, Relaxed);
+                crate::music::click(host);
             }
         }
         true

@@ -83,7 +83,8 @@ impl ScreenWidget for Skin {
         self.turning = !self.on_button(mouse);
         if !self.turning {
             self.page.store(FROM_PAUSE, Relaxed);
-            host.mod_screen_open_child(ID);
+            crate::music::click(host);
+                    host.mod_screen_open_child(ID);
         }
         true
     }

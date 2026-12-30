@@ -5,9 +5,9 @@ use std::sync::Mutex;
 
 const CREDIT: &str = "Music by Tomomi Kato from Pixabay";
 /// Quanto e' forte la canzone, da 0 a 1.
-const VOLUME: f32 = 0.6;
+const VOLUME: f32 = 0.4;
 /// La dissolvenza in tick: 60 sono 3 secondi.
-const FADE: u32 = 60;
+const FADE: u32 = 20;
 
 #[derive(Default)]
 struct State {
@@ -37,7 +37,7 @@ impl MenuMusic {
             let playing = s.song.as_ref().is_some_and(|song| song.fade(host, VOLUME, FADE));
             if !playing {
                 let mut play = SoundPlay::ui("together:menu").with_volume(0.01).looping(0);
-                play.source = SoundSource::Music;
+                play.source = SoundSource::Master;
                 s.song = host.play_local_sound(&play, 0);
                 if let Some(ref song) = s.song {
                     song.fade(host, VOLUME, FADE);
@@ -65,4 +65,9 @@ pub fn credit(draw: &mut dyn DrawContext, [x, y, _, h]: [f32; 4]) {
             c.text(&Text::literal(CREDIT), [0.0, 0.0], 0xB0FF_FFFF, true)
         })
     });
+}
+
+/// Il click dei bottoni di Minecraft.
+pub fn click(host: &dyn ClientHost) {
+    let _ = host.play_local_sound(&SoundPlay::ui("minecraft:ui.button.click").with_volume(0.25), 0);
 }
