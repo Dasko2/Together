@@ -107,6 +107,7 @@ impl ScreenWidget for Menu {
         let angle = self.angle;
         let fade = step(t, 0.0, 0.15);
         let sunset = sky::is_sunset();
+        let sunset = sky::is_sunset(host);
         sky::fill(draw, self.rect, fade, sunset);
         let result = draw.draw_gui(&mut |c| {
             c.scope(&[PoseOp::Translate(ox, oy), PoseOp::Scale(s, s)], None, &mut |c| {

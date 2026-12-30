@@ -1,13 +1,12 @@
-//! Il menu al tramonto, dalle 7 alle 20 dell'orologio del computer. Il resto e' notte.
+//! Il menu al tramonto, basato sul tempo del mondo.
 use crate::{sprite, white};
-use chrono::Timelike;
-use mod_api::{DrawContext, GuiCanvas, GuiDrawError};
+use mod_api::{ClientHost, DrawContext, GuiCanvas, GuiDrawError};
 
-/// Dall'ora di inizio (compresa) a quella di fine (esclusa).
-const HOURS: std::ops::Range<u32> = 7..20;
+/// Dalle 7 (tick 1000) alle 19 (tick 13000) del mondo.
+const TICKS: std::ops::Range<i64> = 1000..13000;
 
-pub fn is_sunset() -> bool {
-    HOURS.contains(&chrono::Local::now().hour())
+pub fn is_sunset(host: &dyn ClientHost) -> bool {
+    host.clock().is_some_and(|c| TICKS.contains(&c.day_time.rem_euclid(24000)))
 }
 
 /// Lo sfondo dietro al disegno: riempie anche gli schermi piu' alti o piu' larghi.
