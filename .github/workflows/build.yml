@@ -9,8 +9,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
-      - name: Install system libraries
-        run: sudo apt-get update && sudo apt-get install -y libasound2-dev libudev-dev
     - name: Set up JDK 17
       uses: actions/setup-java@v4
       with:
@@ -31,18 +29,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
-      - name: Install system libraries
-        run: sudo apt-get update && sudo apt-get install -y libasound2-dev libudev-dev
+    - name: Install system libraries
+      run: sudo apt-get update && sudo apt-get install -y libasound2-dev libudev-dev
     - name: Install Rust
       uses: actions-rust-lang/setup-rust-toolchain@v1
     - name: Install and Build with cargo-sunrise-mod
       run: |
         cd together-sunrise
-        # Installation du tool sunrise-mod selon la doc officielle
         RELEASE=sdk-814d486a73389a36d02a4e5b1e04e43edd13a439
-        cargo install --git https://github.com/sunrise-org/sunrise --tag $RELEASE cargo-sunrise-mod || cargo install cargo-sunrise-mod
-        
-        # Check et build officiel
+        cargo install --git https://github.com/sunrise-org/sunrise --tag $RELEASE cargo-sunrise-mod
         cargo sunrise-mod check
         cargo sunrise-mod build
     - name: Upload Sunrise Artifact
