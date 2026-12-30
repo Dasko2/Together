@@ -17,3 +17,4 @@ Developed with ❤️ by **Dasko2_0** and **brysmax**.
 
 ## License
 Licensed under the [MIT License](LICENSE).
+Music by Tomomi Kato from Pixabay

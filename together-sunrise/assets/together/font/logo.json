@@ -1,1 +1,1 @@
-{"providers":[{"type":"bitmap","file":"together:font/logo.png","height":16,"ascent":12,"chars":["\uE000"]}]}
+{"providers":[{"type":"space","advances":{"\uE001":1}},{"type":"bitmap","file":"together:font/logo.png","height":9,"ascent":8,"chars":["\uE000"]}]}

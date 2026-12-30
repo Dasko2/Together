@@ -7,8 +7,8 @@ fn with_logo(name: String) -> Text {
     let mut style = TextStyle::default();
     style.font = Some("together:logo".into());
     Text::literal("")
-        .append(Text::literal("\u{E000}").with_style(style))
-        .append(Text::literal(format!(" {name}")))
+        .append(Text::literal("\u{E000}\u{E001}").with_style(style))
+        .append(Text::literal(name))
 }
 
 pub fn draw(host: &dyn ClientHost, event: &mut SubmitCustomGeometryEvent<'_>) {

@@ -12,6 +12,7 @@ use std::time::Instant;
 mod nametag;
 mod skin;
 mod sky;
+mod music;
 
 const ID: &str = "together";
 const KEY: &str = "toggle_overlay";
@@ -137,6 +138,8 @@ impl ScreenWidget for Menu {
             self.failed = true;
             eprintln!("[Together] il menu non si disegna: {e}");
         }
+        music::credit(draw, self.rect);
+        }
     }
 
     fn mouse_clicked(
@@ -165,6 +168,8 @@ impl Hooks for SunriseMod {
     }
 
     fn client_tick_post(&self, host: &mut dyn ClientHost, _: &mut ClientTickPostEvent) {
+        let open = host.mod_screen() == Some(ID) && self.page.load(Relaxed) != skin::FROM_PAUSE;
+        self.music.tick(host, open);
         let Ok(key) = host.mod_key_mapping(ID, KEY) else { return };
         if key.consume_click(host).unwrap_or(false) && host.playing() {
             self.page.store(0, Relaxed);
@@ -214,6 +219,10 @@ impl Hooks for SunriseMod {
             let at = [w - lw - w * 0.01, h - lh - w * 0.01, lw, lh];
             event.draw.sprite_whole("together:logo_full", at, None);
         }
+    }
+
+    fn music(&self, _: &dyn ClientHost, event: &mut mod_api::MusicEvent<'_>) {
+        self.music.duck(event.volume);
     }
 
     fn submit_custom_geometry(
