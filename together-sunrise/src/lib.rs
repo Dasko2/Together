@@ -9,6 +9,10 @@ use std::sync::Arc;
 use std::sync::atomic::{AtomicU8, Ordering::Relaxed};
 use std::time::Instant;
 
+mod nametag;
+mod skin;
+mod sky;
+
 const ID: &str = "together";
 const KEY: &str = "toggle_overlay";
 /// Larghezza del logo, in parti della finestra (0.167 = un sesto).
@@ -102,10 +106,15 @@ impl ScreenWidget for Menu {
         let (ox, oy, s) = self.place();
         let angle = self.angle;
         let fade = step(t, 0.0, 0.15);
-        draw.fill(self.rect, ((fade * 255.0) as u32) << 24 | 0x0014_121F);
+        let sunset = sky::is_sunset();
+        sky::fill(draw, self.rect, fade, sunset);
         let result = draw.draw_gui(&mut |c| {
             c.scope(&[PoseOp::Translate(ox, oy), PoseOp::Scale(s, s)], None, &mut |c| {
-                sprite(c, "together:scena", [0.0, 0.0, 427.0, 240.0], white(fade))?;
+                if sunset {
+                    sky::draw(c, t, fade)?;
+                } else {
+                    sprite(c, "together:scena", [0.0, 0.0, 427.0, 240.0], white(fade))?;
+                }
                 sprite(c, "together:corda", [94.0, 186.0, 240.0, 13.0], white(fade))?;
                 let y = 29.0 - 60.0 * (1.0 - bounce(step(t, 0.2, 0.35)));
                 sprite(c, "together:titolo", [153.0, y, 124.0, 26.0], u32::MAX)?;
@@ -165,6 +174,11 @@ impl Hooks for SunriseMod {
 
     fn screen_init_post(&self, host: &dyn ClientHost, event: &mut ScreenInitPostEvent<'_>) {
         if host.mod_screen() != Some(ID) {
+        if matches!(event.screen.id, "pause" | "paused") {
+            let page = Arc::clone(&self.page);
+            event.widgets.add_widget(Box::new(skin::Skin::new(event.screen.rect, page)));
+            return;
+        }
             return;
         }
         event.widgets.add_widget(Box::new(Menu {
@@ -184,6 +198,7 @@ impl Hooks for SunriseMod {
     ) -> Flow {
         if host.mod_screen() == Some(ID)
             && event.key == "key.keyboard.escape"
+            && self.page.load(Relaxed) != skin::FROM_PAUSE
             && self.page.swap(0, Relaxed) != 0
         {
             Flow::Cancel
@@ -199,5 +214,10 @@ impl Hooks for SunriseMod {
             let at = [w - lw - w * 0.01, h - lh - w * 0.01, lw, lh];
             event.draw.sprite_whole("together:logo_full", at, None);
         }
+    }
+    fn submit_custom_geometry(
+        &self, host: &dyn ClientHost, event: &mut mod_api::SubmitCustomGeometryEvent<'_>,
+    ) {
+        nametag::draw(host, event);
     }
 }
