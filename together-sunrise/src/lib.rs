@@ -152,11 +152,9 @@ impl ScreenWidget for Menu {
         if button == 0 && self.page.load(Relaxed) == 0 {
             if let Some(i) = self.sign_at(mouse) {
                 self.page.store(i as u8 + 1, Relaxed);
-                crate::music::click(host);
-            }
+                            }
         } else if button == 0 && popup::on_button(self.place(), mouse) {
-            crate::music::click(host);
-            if self.page.load(Relaxed) == skin::FROM_PAUSE {
+                        if self.page.load(Relaxed) == skin::FROM_PAUSE {
                 host.mod_screen_close(ID);
             } else {
                 self.page.store(0, Relaxed);
