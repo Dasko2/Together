@@ -1,20 +1,10 @@
-[English](README.md) · [Français](README.fr.md) · [Italiano](README.it.md)
+# Together (Sunrise Client Mod)
 
-# Together Mod 🌌
-*The ultimate cross-platform experience for Sunrise and Minecraft Java.*
+Together is a cross-platform mod for Sunrise (Minecraft: Java Edition rewrite in Rust) that brings a fully custom sunset main menu, 3D interactive skin viewer in pause, custom nametags with the Together glyph, custom soundscapes, and interactive popups.
 
-## Overview
-Together is a powerful mod bridging the gap between Sunrise (Rust) and Java Edition. Whether you're hanging out with friends or expressing yourself with custom emotes, Together makes it seamless.
+## Downloads
+- **Latest Sunrise Mod (.smod):** [Download Latest Build](https://github.com/Dasko2/Together/actions/workflows/build.yml) (Click on the latest run and download the `together-sunrise-mod` artifact).
+- **Looking for the Java Edition version?** Check out the [Together-Java Repository](https://github.com/Dasko2/Together-Java).
 
-## Features
-- **Global Emote System**: Express yourself across platforms! (In development)
-- **Friend Management**: Keep track of your buddies. (Planned)
-- **Quick Join**: Jump into shared worlds instantly. (Planned)
-- **Lunar-style HUD**: Always know your status with our custom pixel-art UI.
-
-## Contribution
-Developed with ❤️ by **Dasko2_0** and **brysmax**.
-
-## License
-Licensed under the [MIT License](LICENSE).
+---
 Music by Tomomi Kato from Pixabay
