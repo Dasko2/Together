@@ -223,7 +223,7 @@ impl Hooks for SunriseMod {
     }
 
     fn music(&self, _: &dyn ClientHost, event: &mut mod_api::MusicEvent<'_>) {
-        self.music.duck(event.volume);
+        self.music.duck(&mut event.volume);
     }
 
     fn submit_custom_geometry(
