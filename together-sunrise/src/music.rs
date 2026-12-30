@@ -28,7 +28,7 @@ impl MenuMusic {
         if open != s.open {
             s.open = open;
             s.raise = open;
-            if let (false, Some(song)) = (open, s.song) {
+            if let (false, Some(ref song)) = (open, s.song) {
                 song.fade(host, 0.0, FADE);
             }
         }
@@ -39,7 +39,7 @@ impl MenuMusic {
                 let mut play = SoundPlay::ui("together:menu").with_volume(0.01).looping(0);
                 play.source = SoundSource::Music;
                 s.song = host.play_local_sound(&play, 0);
-                if let Some(song) = s.song.as_ref() {
+                if let Some(ref song) = s.song {
                     song.fade(host, VOLUME, FADE);
                 }
             }
