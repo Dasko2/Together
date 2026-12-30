@@ -1,0 +1,17 @@
+name: Feature request
+description: Suggest an idea for this project
+body:
+  - type: textarea
+    id: your-idea
+    attributes:
+      label: Your idea
+      description: A clear and concise description of what you want to happen.
+    validations:
+      required: true
+  - type: textarea
+    id: why-useful
+    attributes:
+      label: Why it would be useful
+      description: Explain why this feature would be useful.
+    validations:
+      required: true
