@@ -1,0 +1,24 @@
+[package]
+name = "jei"
+version = "26.3.0"
+edition = "2024"
+rust-version = "1.95"
+license = "MIT"
+description = "Built-in Just Enough Items (JEI) 26.3 recipe viewer and plugin library mod for Sunrise."
+autobins = false
+autoexamples = false
+autotests = false
+autobenches = false
+build = false
+
+[dependencies]
+mod-api = { package = "sunrise-mod-api", path = "../../crates/sunrise-mod-api" }
+log = { version = "0.4" }
+serde = { version = "1", features = ["alloc", "derive", "serde_derive", "std"] }
+serde_json = { version = "1", features = ["float_roundtrip", "raw_value", "std"] }
+
+[lints.clippy]
+too_many_arguments = "allow"
+type_complexity = "allow"
+needless_range_loop = "allow"
+large_enum_variant = "allow"
