@@ -13,9 +13,8 @@ Together è una mod cross-platform per Sunrise (rewrite di Minecraft Java Editio
 - Musica di menu immersiva con dissolvenza fluida e riduzione automatica dell'audio di Minecraft.
 - Sistema di popup per le funzionalità non ancora pronte.
 
-## Link & Repository
+## Link & Build
 - **GitHub Actions / Build della Mod Sunrise:** [GitHub Actions](https://github.com/Dasko2/Together/actions/workflows/build.yml)
-- **Repository della versione Java Edition:** [Repository Together-Java](https://github.com/Dasko2/Together-Java)
 
 ---
 Music by Tomomi Kato from Pixabay
