@@ -21,7 +21,7 @@ jobs:
         cargo sunrise-mod check
         cargo sunrise-mod build
     - name: Upload Sunrise Artifact
-    - uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v4
       with:
         name: together-sunrise-mod
         path: together-sunrise/target/sunrise-mod/

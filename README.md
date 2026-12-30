@@ -6,15 +6,8 @@ Together is a cross-platform mod for Sunrise (Minecraft: Java Edition rewrite in
 - [Italiano](README.it.md)
 - [Français](README.fr.md)
 
-## Features
-- Custom sunset main menu with dynamic animations and time-based sunset logic.
-- Interactive 3D player skin viewer in the pause menu with a dedicated cosmetics button.
-- Custom nametags with integrated Together glyphs using a bitmap font.
-- Immersive menu music with smooth crossfading and Minecraft audio ducking.
-- Popup notification system for unfinished features.
-
-## Links & Builds
-- **Sunrise Mod GitHub Actions / Builds:** [GitHub Actions](https://github.com/Dasko2/Together/actions/workflows/build.yml)
+## Downloads
+- **Download Latest Sunrise Mod (.smod):** [Download together.smod](https://github.com/Dasko2/Together/releases/latest/download/together.smod)
 
 ---
 Music by Tomomi Kato from Pixabay
