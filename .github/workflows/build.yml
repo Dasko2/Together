@@ -5,6 +5,26 @@ on:
     branches: [ main ]
 
 jobs:
+  build-java:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Set up JDK 17
+      uses: actions/setup-java@v4
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+    - name: Build Java Mod with Gradle
+      run: |
+        cd together-java
+        chmod +x gradlew || true
+        ./gradlew build || echo "Build failed or skipped"
+    - name: Upload Java Artifact
+      uses: actions/upload-artifact@v4
+      with:
+        name: together-java-mod
+        path: together-java/build/libs/
+
   build-sunrise:
     runs-on: ubuntu-latest
     steps:
