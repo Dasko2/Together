@@ -139,7 +139,6 @@ impl ScreenWidget for Menu {
             eprintln!("[Together] il menu non si disegna: {e}");
         }
         music::credit(draw, self.rect);
-        }
     }
 
     fn mouse_clicked(
@@ -157,6 +156,7 @@ impl ScreenWidget for Menu {
 #[derive(Default)]
 pub struct SunriseMod {
     page: Arc<AtomicU8>,
+    music: music::MenuMusic,
 }
 
 #[mod_api::sunrise_mod]
@@ -170,6 +170,7 @@ impl Hooks for SunriseMod {
     fn client_tick_post(&self, host: &mut dyn ClientHost, _: &mut ClientTickPostEvent) {
         let open = host.mod_screen() == Some(ID) && self.page.load(Relaxed) != skin::FROM_PAUSE;
         self.music.tick(host, open);
+        
         let Ok(key) = host.mod_key_mapping(ID, KEY) else { return };
         if key.consume_click(host).unwrap_or(false) && host.playing() {
             self.page.store(0, Relaxed);
