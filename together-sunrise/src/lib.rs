@@ -13,6 +13,7 @@ mod nametag;
 mod skin;
 mod sky;
 mod music;
+mod popup;
 
 const ID: &str = "together";
 const KEY: &str = "toggle_overlay";
@@ -97,12 +98,13 @@ impl ScreenWidget for Menu {
         &mut self, host: &dyn ClientHost, draw: &mut dyn DrawContext, mouse: [f32; 2],
         _: bool, _: bool, _: f32,
     ) {
-        if self.page.load(Relaxed) != 0 {
-            draw.fill(self.rect, 0xFF00_0000);
+        let page = self.page.load(Relaxed);
+        if page == skin::FROM_PAUSE {
+            popup::draw(draw, self.rect, self.place(), page, mouse);
             return;
         }
         let t = self.start.elapsed().as_secs_f32();
-        let over = self.sign_at(mouse);
+        let over = if page == 0 { self.sign_at(mouse) } else { None };
         self.swing(t, mouse, over);
         let (ox, oy, s) = self.place();
         let angle = self.angle;
@@ -139,6 +141,9 @@ impl ScreenWidget for Menu {
             eprintln!("[Together] il menu non si disegna: {e}");
         }
         music::credit(draw, self.rect);
+        if page != 0 {
+            popup::draw(draw, self.rect, self.place(), page, mouse);
+        }
     }
 
     fn mouse_clicked(
@@ -148,6 +153,13 @@ impl ScreenWidget for Menu {
             if let Some(i) = self.sign_at(mouse) {
                 self.page.store(i as u8 + 1, Relaxed);
                 crate::music::click(host);
+            }
+        } else if button == 0 && popup::on_button(self.place(), mouse) {
+            crate::music::click(host);
+            if self.page.load(Relaxed) == skin::FROM_PAUSE {
+                host.mod_screen_close(ID);
+            } else {
+                self.page.store(0, Relaxed);
             }
         }
         true

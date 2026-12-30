@@ -1,4 +1,8 @@
 {
     "key.together.menu": "Open Together Menu",
-    "together.menu.emotes": "Emotes"
+    "together.menu.emotes": "Emotes",
+    "together.popup.line1": "This page isn't",
+    "together.popup.line2": "ready yet.",
+    "together.popup.menu": "Back to menu",
+    "together.popup.back": "Back"
 }
