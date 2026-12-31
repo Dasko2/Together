@@ -1,0 +1,38 @@
+name: Bug report
+description: Create a report to help us improve
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: A clear and concise description of what the bug is.
+    validations:
+      required: true
+  - type: textarea
+    id: what-expected
+    attributes:
+      label: What you expected
+      description: What you expected to happen.
+    validations:
+      required: true
+  - type: input
+    id: sunrise-build
+    attributes:
+      label: Sunrise build
+      description: The build version of Sunrise you are using.
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System
+      description: Operating system and hardware details.
+    validations:
+      required: true
+  - type: textarea
+    id: latest-log
+    attributes:
+      label: latest.log
+      description: Paste the contents of your latest.log.
+    validations:
+      required: true

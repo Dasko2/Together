@@ -1,3 +1,11 @@
-
-together-sunrise/.sunrise/
-together-sunrise/target/
+.sunrise/
+target/
+build/
+.gradle/
+.idea/
+.vscode/
+*.smod
+*.zip
+*_extracted/
+.DS_Store
+Thumbs.db
