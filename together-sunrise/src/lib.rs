@@ -243,3 +243,10 @@ impl Hooks for SunriseMod {
         nametag::draw(host, event);
     }
 }
+
+// Together Relay Connection
+pub fn connect_to_relay() {
+    let url = "ws://151.240.30.16:10075";
+    // Logica di connessione WebSocket (usando le librerie Sunrise)
+    // ...
+}
